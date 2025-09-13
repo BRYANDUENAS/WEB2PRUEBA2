@@ -1,0 +1,62 @@
+{
+  "users": [
+    {
+      "email": "bryan_duena96@outlook.com",
+      "password": "$2a$10$tkgMYFw3svvMZZKCUjaL0.faKWIy2eAwN18b0suHEi7kkJ3/QGA8a",
+      "nombre": "bryan",
+      "edad": 23,
+      "id": 1
+    },
+    {
+      "email": "bryan_duenas94@outlook.com",
+      "password": "$2a$10$8I0H8mh1/4QTCGBpBdHQLu3ZCJEZ1DKe4i0REr30gBdXvUlBcqiqO",
+      "nombre": "BRYAN",
+      "edad": 21,
+      "id": 2
+    },
+    {
+      "email": "bryan_duenas6@outlook.com",
+      "password": "$2a$10$hY.hjj6/4YajEXPm5wnEhuRHGJnczp2NL52DLpgoymKsaYxcr0Eoi",
+      "nombre": "rrrrrr",
+      "edad": 32,
+      "id": 3
+    },
+    {
+      "email": "bryan_duena95@outlook.com",
+      "password": "$2a$10$p1ehetrE9ymswmFvTEQeE.g1ktzfE.hoZvFEBUtEv1MzlhwskarBm",
+      "nombre": "BRYAN",
+      "edad": 21,
+      "ciudad": "TuCiudad",
+      "id": 4
+    },
+    {
+      "email": "bryan_duenas4@outlook.com",
+      "password": "$2a$10$q3rgHhja518YtuUHPGeoNuMt9vwEmcMxSZLwYtCNDJ03NqD/F/t5i",
+      "nombre": "BRYNA",
+      "edad": 23,
+      "ciudad": "quito",
+      "id": 5
+    }
+  ],
+  "productos": [
+    {
+      "id": 1,
+      "pelicula": "El Padrino",
+      "genero": "Drama",
+      "director": "Francis Ford Coppola",
+      "anio": 1972,
+      "duracion": 175,
+      "accion": "Clásico del cine"
+    },
+    {
+      "nombre": "ARROZ CON CAMARON",
+      "categoria": "ARROCES",
+      "chef": "BRYAN DUEÑAS",
+      "anio": 1996,
+      "tiempoPreparacion": 25,
+      "descripcion": "RICO PLATO",
+      "id": 2
+    }
+  ],
+  "posts": []
+}

@@ -1,0 +1,107 @@
+<div class="container mt-4">
+    <!-- Botón de cerrar sesión -->
+    <div class="d-flex justify-content-end mb-3">
+        <button class="btn btn-danger" (click)="logout()">Cerrar sesión</button>
+    </div>
+
+    <!-- Formulario para agregar producto -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3>Agregar Nuevo Plato</h3>
+        </div>
+        <div class="card-body">
+            <form #productoForm="ngForm" (ngSubmit)="agregarProducto()">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nombre del plato:</label>
+                        <input type="text" class="form-control" [(ngModel)]="nuevoProducto.nombre" name="nombre"
+                            required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Categoría:</label>
+                        <input type="text" class="form-control" [(ngModel)]="nuevoProducto.categoria" name="categoria"
+                            required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Chef:</label>
+                        <input type="text" class="form-control" [(ngModel)]="nuevoProducto.chef" name="chef" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Año de creación:</label>
+                        <input type="number" class="form-control" [(ngModel)]="nuevoProducto.anio" name="anio" required
+                            min="1900">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Tiempo de preparación (minutos):</label>
+                        <input type="number" class="form-control" [(ngModel)]="nuevoProducto.tiempoPreparacion"
+                            name="tiempoPreparacion" required min="1">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Descripción:</label>
+                        <input type="text" class="form-control" [(ngModel)]="nuevoProducto.descripcion"
+                            name="descripcion">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" [disabled]="!productoForm.form.valid">
+                    Agregar Plato
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabla de productos -->
+    <div class="card">
+        <div class="card-header">
+            <h3>Lista de Platos</h3>
+        </div>
+        <div class="card-body">
+            <div *ngIf="cargando" class="text-center">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+            </div>
+
+            <div *ngIf="!cargando && productos.length === 0" class="text-center">
+                <p>No hay platos registrados.</p>
+            </div>
+
+            <table *ngIf="!cargando && productos.length > 0" class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>Chef</th>
+                        <th>Año</th>
+                        <th>Tiempo Preparación</th>
+                        <th>Descripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let producto of productos">
+                        <td>{{ producto.id }}</td>
+                        <td>{{ producto.nombre }}</td>
+                        <td>{{ producto.categoria }}</td>
+                        <td>{{ producto.chef }}</td>
+                        <td>{{ producto.anio }}</td>
+                        <td>{{ producto.tiempoPreparacion }} min</td>
+                        <td>{{ producto.descripcion }}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" (click)="eliminarProducto(producto.id)">
+                                Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
